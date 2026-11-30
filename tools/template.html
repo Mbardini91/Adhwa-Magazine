@@ -25,6 +25,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
+@font-face{font-family:'Ruqaa';font-weight:400;font-display:swap;src:url(fonts/ruqaa-400.woff2) format('woff2')}
+@font-face{font-family:'Ruqaa';font-weight:700;font-display:swap;src:url(fonts/ruqaa-700.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/plex-arabic-300.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
 @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/plex-latin-300.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
 @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/plex-arabic-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
@@ -586,6 +588,107 @@ body.rails .oldbar{top:12px}
 .libh .replay:hover{color:#fff;background:rgba(255,255,255,.1)}
 @media (prefers-reduced-motion:reduce){ .intro{transition:none} }
 
+
+/* =========================================================
+   «بصمتها» — a tap on a portrait opens her achievement card
+   ========================================================= */
+.bdg{position:absolute;z-index:4;cursor:pointer;border-radius:3px;transition:box-shadow .25s,background .25s}
+.bdg::after{content:"إنجازها";position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.9);padding:.35em .8em;border-radius:1em;font-size:clamp(8px,1.5cqw,12px);font-weight:600;color:#3a2a08;background:linear-gradient(180deg,#f6dc9c,#d9b05a);box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;transition:opacity .2s,transform .2s;white-space:nowrap;pointer-events:none}
+@media (hover:hover){ .bdg:hover{box-shadow:0 0 0 2px #d9b05a,0 10px 26px rgba(120,84,10,.28);background:rgba(217,176,90,.06)} .bdg:hover::after{opacity:1;transform:translate(-50%,-50%) scale(1)} }
+.bdg:focus-visible{outline:2px solid #d9b05a;outline-offset:2px}
+.bc{position:fixed;inset:0;z-index:58;display:grid;place-items:center;padding:20px;background:rgba(18,12,2,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:fade .3s}
+.bc[hidden]{display:none}
+.bcard{position:relative;width:min(420px,100%);border-radius:26px;overflow:hidden;background:#fffdf8;color:#2b2418;box-shadow:0 40px 100px rgba(0,0,0,.5);animation:rise .5s cubic-bezier(.2,.8,.2,1)}
+.bcard::before{content:"";position:absolute;inset:0;border-radius:26px;padding:1.5px;background:linear-gradient(140deg,#f3d58b,#b98a2e 45%,#f6e2ad 70%,#a77a22);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3}
+.bhero{position:relative;height:300px;background:radial-gradient(120% 90% at 50% 100%,#f3d58b,#c9982f 70%);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.bhero::before{content:"";position:absolute;inset:0;background:url(assets/adwaa-logo.svg) center 30%/70% no-repeat;opacity:.12;filter:brightness(0) invert(1)}
+.bhero img{position:relative;height:92%;width:auto;max-width:86%;object-fit:cover;border-radius:16px 16px 0 0;box-shadow:0 -10px 40px rgba(80,50,0,.25)}
+.bspark{position:absolute;inset:0;pointer-events:none}
+.bspark i{position:absolute;width:10px;height:10px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:.85;animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{transform:scale(.6);opacity:.3}50%{transform:scale(1.1);opacity:1}}
+.bbody{padding:22px 26px 20px;text-align:center}
+.bbody .kick{font-size:12px;letter-spacing:.04em;color:#a77a22;font-weight:600}
+.bbody h3{font-size:23px;font-weight:600;margin:4px 0 10px}
+.bchip{display:inline-block;padding:6px 16px;border-radius:20px;font-size:14px;font-weight:600;color:#5a3f08;background:linear-gradient(180deg,#fbe8b8,#efcf84)}
+.btext{margin-top:16px;font-size:15px;line-height:1.9;color:#4a4134;max-height:30vh;overflow:auto;text-align:right;white-space:pre-line}
+.btext.empty{text-align:center;color:#9a8e78;font-size:13.5px}
+.bnav{display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:14px;border-top:1px solid #efe6d3}
+.bnav button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#f7efdd;color:#7a5a17;transition:background .2s,transform .15s}
+.bnav button:hover{background:#f0e2c0}.bnav button:active{transform:scale(.92)}
+.bnav button[disabled]{opacity:.3;pointer-events:none}
+.bnav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bnav span{font-size:13px;color:#9a8e78;font-variant-numeric:tabular-nums}
+.bcard .x{position:absolute;top:12px;left:12px;z-index:4;background:rgba(255,255,255,.35);color:#3a2a08}
+/* =========================================================
+   «كلماتها» — a living board of sticky notes
+   ========================================================= */
+.wb{position:absolute;z-index:3;container-type:inline-size;pointer-events:none}
+.wn{position:absolute;width:24cqw;aspect-ratio:1/1;padding:2.4cqw 2.2cqw 1.8cqw;display:flex;flex-direction:column;cursor:pointer;pointer-events:auto;
+  color:#2d2a24;background:var(--c);transform:rotate(var(--r));transform-origin:50% 0;
+  box-shadow:0 .25cqw .5cqw rgba(0,0,0,.08),0 1.6cqw 2.6cqw -1.2cqw rgba(60,40,10,.38);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.wn::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),transparent 16%),linear-gradient(160deg,rgba(255,255,255,.45),transparent 40%),radial-gradient(120% 60% at 100% 100%,rgba(0,0,0,.07),transparent 60%);pointer-events:none}
+.wn::after{content:"";position:absolute;right:0;bottom:0;width:22%;height:22%;background:linear-gradient(135deg,transparent 50%,rgba(0,0,0,.08) 50%,rgba(255,255,255,.55) 62%,var(--c) 100%);border-top-left-radius:40% 60%;box-shadow:-.3cqw -.3cqw .8cqw rgba(0,0,0,.08)}
+.wn.flat::after{display:none}
+@media (hover:hover){ .wn:hover{transform:rotate(0deg) scale(1.06);z-index:20;box-shadow:0 .4cqw .8cqw rgba(0,0,0,.1),0 3cqw 4cqw -1.6cqw rgba(60,40,10,.45)} }
+.wn .m{flex:1;min-height:0;overflow:hidden;font-family:'Ruqaa','IBM Plex Sans Arabic',serif;font-size:var(--fs);line-height:1.45;text-align:center;display:flex;align-items:center;justify-content:center;word-break:break-word}
+.wn .who{margin-top:.6cqw;font-size:1.55cqw;font-weight:600;color:rgba(45,42,36,.72);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wn .tape{position:absolute;top:-1.4cqw;left:50%;width:9cqw;height:2.8cqw;transform:translateX(-50%) rotate(var(--tr));background:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 .5cqw,rgba(255,255,255,.3) .5cqw 1cqw),var(--tc);opacity:.8;box-shadow:0 .2cqw .4cqw rgba(0,0,0,.08);clip-path:polygon(3% 0,97% 4%,100% 50%,96% 100%,2% 96%,0 50%)}
+.wn .pin{position:absolute;top:-.9cqw;left:50%;width:2.6cqw;height:2.6cqw;margin-left:-1.3cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 8%,var(--pc) 30%,color-mix(in srgb,var(--pc) 55%,#000) 100%);box-shadow:.5cqw .7cqw .8cqw rgba(0,0,0,.35)}
+.wn.new{animation:stick .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes stick{0%{transform:translateY(-6cqw) rotate(calc(var(--r) * -2)) scale(1.25);opacity:0;box-shadow:0 8cqw 8cqw -2cqw rgba(0,0,0,.35)}60%{opacity:1}100%{transform:rotate(var(--r)) scale(1)}}
+.wadd{position:absolute;width:24cqw;aspect-ratio:1/1;pointer-events:auto;cursor:pointer;transform:rotate(-3deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;text-align:center;
+  font-weight:600;color:#6b4a0c;font-size:2.3cqw;line-height:1.5;background:#fff3c4;box-shadow:0 .3cqw 0 #f4e3a6,0 .6cqw 0 #efd98f,0 .9cqw 0 #e8cf7f,0 2.4cqw 3cqw -1.4cqw rgba(80,60,10,.45);transition:transform .25s}
+.wadd b{font-family:'Ruqaa',serif;font-size:3.6cqw;color:#a2741a}
+.wadd svg{width:5cqw;height:5cqw;stroke:#a2741a;fill:none;stroke-width:1.8;stroke-linecap:round}
+@media (hover:hover){ .wadd:hover{transform:rotate(0) translateY(-.6cqw)} }
+.wadd::before{content:"";position:absolute;inset:-1.2cqw;border:.35cqw dashed rgba(162,116,26,.45);border-radius:1cqw;animation:breathe2 2.6s ease-in-out infinite}
+@keyframes breathe2{0%,100%{opacity:.35}50%{opacity:1}}
+.wall-btn{position:absolute;pointer-events:auto;cursor:pointer;padding:1.1cqw 2.4cqw;border-radius:3cqw;font-size:1.9cqw;font-weight:600;color:#fff;background:#2b2418;box-shadow:0 1cqw 2cqw rgba(0,0,0,.25);white-space:nowrap}
+.wempty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-family:'Ruqaa',serif;color:#b8a988;font-size:3.4cqw;padding:10cqw}
+/* note modal + write form */
+.wm{position:fixed;inset:0;z-index:58;display:grid;place-items:center;padding:20px;background:rgba(20,14,4,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:fade .25s}
+.wm[hidden]{display:none}
+.wbig{position:relative;width:min(420px,88vw);aspect-ratio:1/1;padding:42px 34px 26px;display:flex;flex-direction:column;background:var(--c);color:#2d2a24;transform:rotate(var(--r));box-shadow:0 40px 90px rgba(0,0,0,.45);animation:rise .45s cubic-bezier(.2,.8,.2,1);container-type:inline-size}
+.wbig::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),transparent 14%),linear-gradient(160deg,rgba(255,255,255,.45),transparent 40%);pointer-events:none}
+.wbig .m{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Ruqaa',serif;font-size:clamp(20px,7.2cqw,34px);line-height:1.55;overflow:auto;word-break:break-word}
+.wbig .who{font-size:15px;font-weight:600;color:rgba(45,42,36,.75);text-align:left}
+.wbig .at{font-size:12px;color:rgba(45,42,36,.5);text-align:left}
+.wbig .tape{position:absolute;top:-14px;left:50%;width:120px;height:30px;transform:translateX(-50%) rotate(-3deg);background:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 6px,rgba(255,255,255,.3) 6px 12px),#e9c97a;opacity:.85}
+.wform{position:relative;width:min(440px,100%);border-radius:24px;background:#fffdf7;color:#2b2418;padding:24px 24px 20px;box-shadow:0 40px 100px rgba(0,0,0,.45);animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+.wform h3{font-size:20px;font-weight:600;margin:0 0 4px}
+.wform p{font-size:13.5px;color:#8a7d64;margin:0 0 16px}
+.wpad{position:relative;padding:20px 20px 12px;background:var(--c);transform:rotate(-1deg);box-shadow:0 14px 30px -12px rgba(60,40,10,.45);transition:background .3s}
+.wpad textarea{width:100%;height:118px;resize:none;border:0;outline:0;background:transparent;font-family:'Ruqaa','IBM Plex Sans Arabic',serif;font-size:24px;line-height:1.5;color:#2d2a24;text-align:center}
+.wpad textarea::placeholder{color:rgba(45,42,36,.38)}
+.wpad .cnt{position:absolute;left:12px;bottom:8px;font-size:11px;color:rgba(45,42,36,.45);font-variant-numeric:tabular-nums}
+.wrow{display:flex;gap:10px;align-items:center;margin-top:18px}
+.wrow input{flex:1;min-width:0;height:46px;padding:0 14px;border-radius:12px;border:1.5px solid #e6dcc6;background:#fff;font:inherit;font-size:15px;color:#2b2418;outline:none}
+.wrow input:focus{border-color:#c99a3a}
+.wsw{display:flex;gap:8px;margin-top:14px;justify-content:center}
+.wsw button{width:30px;height:30px;border-radius:9px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:transform .15s}
+.wsw button[aria-pressed="true"]{box-shadow:0 0 0 2px #fffdf7,0 0 0 4px #2b2418;transform:scale(1.08)}
+.wgo{width:100%;height:50px;margin-top:18px;border-radius:14px;background:#2b2418;color:#fff;font-weight:600;font-size:15.5px;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .2s,transform .15s}
+.wgo:active{transform:scale(.98)}.wgo[disabled]{opacity:.3;pointer-events:none}
+.wmsg{min-height:18px;margin-top:10px;font-size:12.5px;color:#b0412e;text-align:center}
+.wform .x{position:absolute;top:14px;left:14px;background:#f3ecdc;color:#5a4a2a}
+/* the full wall */
+.wwall{position:fixed;inset:0;z-index:58;overflow:auto;padding:calc(70px + env(safe-area-inset-top)) 4vw 60px;
+  background:#c9a46a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  box-shadow:inset 0 0 0 14px #6e4a22,inset 0 0 60px rgba(0,0,0,.45);animation:fade .3s}
+.wwall[hidden]{display:none}
+.wwall .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:34px 26px;container-type:inline-size}
+.wwall .wn{position:relative;width:auto;font-size:15px}
+.wwall .wn .m{font-size:var(--fsw)}
+.wwall .wn .who{font-size:12px}
+.wwall .wn .tape{top:-12px;width:70px;height:22px}
+.wwall .wn .pin{top:-8px;width:20px;height:20px;margin-left:-10px}
+.wwall .wn{padding:22px 16px 12px}
+.wtop{position:fixed;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 22px 14px;background:linear-gradient(rgba(60,38,12,.92),rgba(60,38,12,0));color:#fff}
+.wtop b{font-family:'Ruqaa',serif;font-size:28px}
+.wtop .acts{display:flex;gap:8px}
+.wtop .pill{height:40px;padding:0 16px;border-radius:20px;background:#fff3c4;color:#5a3f08;font-weight:600;font-size:14px}
+@media (prefers-reduced-motion:reduce){ .wn.new{animation:none} .wadd::before{animation:none} .bspark i{animation:none} }
+
 /* ---------- touch devices ---------- */
 @media (hover:none),(pointer:coarse){ .nav{display:none} }
 
@@ -753,6 +856,37 @@ body.ochrome .capbar{height:52px}
   <div class="vbox" id="vBox"></div>
 </div>
 
+<!-- «بصمتها» honour card -->
+<div class="bc" id="bc" role="dialog" aria-label="بطاقة إنجاز" hidden>
+  <div class="bcard">
+    <button class="ib x" id="bcClose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="bhero"><div class="bspark" id="bcSpark"></div><img id="bcImg" alt=""></div>
+    <div class="bbody">
+      <div class="kick">بصمتها · تكريم 2026</div>
+      <h3 id="bcName"></h3><span class="bchip" id="bcTitle"></span>
+      <div class="btext" id="bcText"></div>
+      <div class="bnav"><button id="bcPrev" aria-label="السابقة"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><span id="bcCount" dir="ltr"></span><button id="bcNext" aria-label="التالية"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button></div>
+    </div>
+  </div>
+</div>
+<!-- «كلماتها»: one note, the writing pad, the whole wall -->
+<div class="wm" id="wNote" role="dialog" aria-label="تهنئة" hidden><div class="wbig" id="wBig"><i class="tape"></i><div class="m" id="wBigM"></div><div class="who" id="wBigW"></div><div class="at" id="wBigA"></div></div></div>
+<div class="wm" id="wForm" role="dialog" aria-label="أضيفي تهنئتكِ" hidden>
+  <form class="wform" id="wF" autocomplete="off">
+    <button type="button" class="ib x" id="wFClose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h3>في يومكِ.. لكِ مساحة</h3><p>اكتبي تهنئة لزميلاتكِ، وتنلصق على لوحة «كلماتها».</p>
+    <div class="wpad" id="wPad"><textarea id="wMsg" maxlength="180" placeholder="كل عام وأنتنّ ملهمات…" required></textarea><span class="cnt" id="wCnt" dir="ltr">0 / 180</span></div>
+    <div class="wsw" id="wSw"></div>
+    <div class="wrow"><input id="wName" maxlength="40" placeholder="الاسم" required enterkeyhint="send"></div>
+    <button class="wgo" id="wGo" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 17v5M5 9l7-7 7 7-4 1-3 7-3-7z"/></svg>ثبّتي التهنئة على اللوحة</button>
+    <div class="wmsg" id="wErr"></div>
+  </form>
+</div>
+<div class="wwall" id="wWall" role="dialog" aria-label="لوحة كلماتها" hidden>
+  <div class="wtop"><b>كلماتها</b><div class="acts"><button class="pill" id="wWallAdd">+ أضيفي تهنئتكِ</button><button class="ib" id="wWallClose" aria-label="إغلاق" style="background:rgba(255,255,255,.15)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
+  <div class="grid" id="wGrid"></div>
+</div>
+
 <!-- intro film -->
 <div class="intro" id="intro" role="dialog" aria-label="فيديو تعريفي بمنصة أضواء" hidden>
   <div class="ibg" id="iBg"></div>
@@ -867,6 +1001,32 @@ const toIdx = n => N - n;          // original page (1-based) -> flip index (RTL
 const toNum = i => N - i;
 
 /* ---------- build pages ---------- */
+// a spot on the page that must take taps without turning the page
+function tapSpot(e, fn){
+  let p0 = null;
+  ['pointerdown','mousedown','touchstart'].forEach(ev => e.addEventListener(ev, x => { x.stopPropagation(); if (ev === 'pointerdown') p0 = {x: x.clientX, y: x.clientY}; }));
+  ['mouseup','touchend','click'].forEach(ev => e.addEventListener(ev, x => { x.stopPropagation(); if (ev === 'touchend' && x.cancelable) x.preventDefault(); }));
+  e.addEventListener('mousemove', x => x.stopPropagation());
+  e.addEventListener('pointerup', x => { x.stopPropagation(); if (p0 && Math.hypot(x.clientX - p0.x, x.clientY - p0.y) < 12) fn(x); p0 = null; });
+  e.addEventListener('keydown', x => { if (x.key === 'Enter' || x.key === ' '){ x.preventDefault(); fn(x); } });
+}
+function badgeEls(n){
+  const f = document.createDocumentFragment();
+  (CFG.badges || []).forEach((b, i) => {
+    if (b.n !== n) return;
+    const e = document.createElement('div'); e.className = 'bdg'; e.tabIndex = 0; e.setAttribute('role', 'button'); e.setAttribute('aria-label', 'إنجاز ' + b.name);
+    const [x,y,w,h] = b.box; Object.assign(e.style, {left: x*100+'%', top: y*100+'%', width: w*100+'%', height: h*100+'%'});
+    tapSpot(e, () => window.Badges && Badges.open(i)); f.appendChild(e);
+  });
+  return f;
+}
+function boardEl(n){
+  const B = CFG.board, f = document.createDocumentFragment();
+  if (!B || !B.pages || !B.pages[n]) return f;
+  const e = document.createElement('div'); e.className = 'wb'; e.dataset.n = n;
+  const [x,y,w,h] = B.pages[n]; Object.assign(e.style, {left: x*100+'%', top: y*100+'%', width: w*100+'%', height: h*100+'%'});
+  f.appendChild(e); setTimeout(() => window.Board && Board.paint(), 0); return f;
+}
 function guessEl(n){
   const G = CFG.guess, f = document.createDocumentFragment();
   if (!G || G.page !== n || !G.box) return f;
@@ -955,7 +1115,7 @@ function buildBook(){
     img.dataset.src = IMG(n);
     const hl = document.createElement('div'); hl.className = 'hl';
     const sh = document.createElement('div'); sh.className = 'shade';
-    d.append(img, sh, hl, photoEls(n), linkEls(d, n), guessEl(n));
+    d.append(img, sh, hl, photoEls(n), linkEls(d, n), guessEl(n), badgeEls(n), boardEl(n));
     book.appendChild(d); pageEls.push(d);
   }
   return pageEls;
@@ -2307,6 +2467,162 @@ window.Intro = (() => {
   if (/[?&]intro=1/.test(location.search)) seen = false;
   $('#libReplay').hidden = false; $('#libReplay').onclick = () => play();
   return {play, get seen(){ return seen; }};
+})();
+
+
+/* =========================================================
+   «بصمتها» — achievement cards
+   ========================================================= */
+window.Badges = (() => {
+  const L = CFG.badges || []; if (!L.length) return null;
+  const m = $('#bc'); let i = 0;
+  $('#bcSpark').innerHTML = [[12,18,0],[82,22,.6],[22,62,1.2],[88,58,.3],[50,10,.9],[70,40,1.6]].map(([x,y,d]) => `<i style="left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join('');
+  function show(k){
+    i = (k + L.length) % L.length; const b = L[i];
+    $('#bcImg').src = b.img; $('#bcName').textContent = b.name; $('#bcTitle').textContent = b.title; $('#bcTitle').hidden = !b.title;
+    const tx = $('#bcText'); tx.textContent = b.text || 'تُضاف تفاصيل إنجازها قريباً ✨'; tx.classList.toggle('empty', !b.text);
+    $('#bcCount').textContent = `${i + 1} / ${L.length}`;
+    [i - 1, i + 1].forEach(j => { const b2 = L[(j + L.length) % L.length]; if (b2) (new Image()).src = b2.img; });
+  }
+  const close = () => { m.hidden = true; };
+  $('#bcClose').onclick = close; m.addEventListener('click', e => { if (e.target === m) close(); });
+  $('#bcNext').onclick = () => show(i + 1); $('#bcPrev').onclick = () => show(i - 1);
+  let sx = null; m.addEventListener('pointerdown', e => sx = e.clientX); m.addEventListener('pointerup', e => { if (sx != null && Math.abs(e.clientX - sx) > 60) show(i + (e.clientX > sx ? 1 : -1)); sx = null; });
+  document.addEventListener('keydown', e => { if (m.hidden) return; e.stopImmediatePropagation();
+    if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') show(i + 1); else if (e.key === 'ArrowRight') show(i - 1); }, true);
+  return {open(k){ show(k); m.hidden = false; if (window.Stats) Stats.ev('game', {c: 'badge', p: L[k].n}); }};
+})();
+
+/* =========================================================
+   «كلماتها» — greetings board (Supabase adwaa_wishes)
+   ========================================================= */
+window.Board = (() => {
+  const B = CFG.board; if (!B) return null;
+  const COLORS = ['#fff1a8','#ffd1dc','#cdeedd','#cfe6ff','#e6d9ff','#ffdcb8','#f5e6c8','#d9f2f7'];
+  const TAPES = ['#e9c97a','#f2a7b8','#9fd3c1','#a8c8f0','#c9b5ef','#f3bd8a'];
+  const PINS = ['#d9473b','#d9a21b','#2f7fd1','#3aa776','#8c5bd6'];
+  const SB = window.Stats && Stats.SB; const online = !!(SB && SB.url);
+  let notes = [], fresh = null, loaded = false;
+  const h = s => { let x = 2166136261; for (const c of String(s)) { x ^= c.charCodeAt(0); x = Math.imul(x, 16777619); } return (x >>> 0) / 4294967296; };
+  const rnd = seed => { let s = Math.floor(h(seed) * 2147483646) + 1; return () => (s = s * 16807 % 2147483647) / 2147483647; };
+  const rpc = (fn, body) => fetch(SB.url + '/rest/v1/rpc/' + fn, {method: 'POST', headers: {apikey: SB.key, 'Content-Type': 'application/json'}, body: JSON.stringify(body)})
+    .then(r => r.ok ? r.json() : r.text().then(t => Promise.reject(new Error(/too_fast|too_many/.exec(t)?.[0] || r.status))));
+  const fs = (msg, base) => { const L = msg.length; return (L <= 28 ? base * 1.35 : L <= 60 ? base * 1.1 : L <= 110 ? base * .9 : base * .76).toFixed(2); };
+  function noteEl(w, slot){
+    const r = rnd(w.id), e = document.createElement('div'), c = COLORS[w.color % COLORS.length];
+    const style = r() < .5 ? 'tape' : r() < .6 ? 'pin' : 'flat';
+    e.className = 'wn' + (style === 'flat' ? '' : ''); e.tabIndex = 0; e.setAttribute('role', 'button');
+    e.style.setProperty('--c', c); e.style.setProperty('--r', ((r() - .5) * 13).toFixed(1) + 'deg');
+    e.style.setProperty('--fs', fs(w.message, 2.6) + 'cqw'); e.style.setProperty('--fsw', fs(w.message, 17) + 'px');
+    e.innerHTML = (style === 'tape' ? `<i class="tape" style="--tc:${TAPES[Math.floor(r() * TAPES.length)]};--tr:${((r() - .5) * 10).toFixed(1)}deg"></i>` :
+                  style === 'pin' ? `<i class="pin" style="--pc:${PINS[Math.floor(r() * PINS.length)]}"></i>` : '') +
+      `<div class="m">${esc(w.message)}</div><div class="who">— ${esc(w.name)}</div>`;
+    if (slot){ e.style.left = slot.x + '%'; e.style.top = slot.y + '%'; e.style.zIndex = slot.z; }
+    if (fresh === w.id) e.classList.add('new');
+    tapSpot(e, () => openNote(w));
+    return e;
+  }
+  // slots: a loose 3×4 grid per page with seeded jitter, so the board looks hand-pinned, not tiled
+  function slots(n, ratio){
+    const r = rnd(CFG.id + ':' + n), cols = 3, rows = Math.max(3, Math.round(3 / ratio * 1.05)), out = [];
+    const cw = 100 / cols, nh = 24 * ratio, ch = (100 - nh) / (rows - 1 || 1);
+    for (let rr = 0; rr < rows; rr++) for (let cc = 0; cc < cols; cc++){
+      const jx = (r() - .5) * (cw - 24) * .9, jy = (r() - .5) * Math.min(ch, 30) * .35;
+      out.push({x: Math.max(0, Math.min(76, cc * cw + (cw - 24) / 2 + jx)), y: Math.max(1, Math.min(100 - nh - 1, rr * ch + jy)), z: 2 + Math.floor(r() * 6), k: r()});
+    }
+    return out;
+  }
+  function paint(){
+    const boards = [...document.querySelectorAll('.wb')]; if (!boards.length) return;
+    if (!loaded && online) load();
+    const pages = Object.keys(B.pages).map(Number).sort((a, b) => a - b);
+    let pool = notes.slice();
+    boards.sort((a, b) => +a.dataset.n - +b.dataset.n).forEach(bd => {
+      const n = +bd.dataset.n, first = n === pages[0], last = n === pages[pages.length - 1];
+      const ratio = bd.clientWidth && bd.clientHeight ? bd.clientWidth / bd.clientHeight : B.pages[n][2] / B.pages[n][3] * (595 / 842);
+      let S = slots(n, ratio);
+      bd.innerHTML = '';
+      if (first){   // the pad to write on sits where the eye lands first: top-right
+        const a = document.createElement('div'); a.className = 'wadd'; a.tabIndex = 0; a.setAttribute('role', 'button');
+        a.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><b>أضيفي تهنئتكِ</b><span>لزميلاتكِ في يومهنّ</span>';
+        const s0 = S.shift(); a.style.right = '2%'; a.style.top = s0.y + 2 + '%'; a.style.left = 'auto'; a.style.zIndex = 30;
+        S = S.filter(s => !(s.x > 52 && s.y < 30));
+        tapSpot(a, () => openForm()); bd.appendChild(a);
+      }
+      const take = pool.splice(0, S.length - (last && notes.length > 23 ? 1 : 0));
+      S.sort((a, b) => a.k - b.k);
+      take.forEach((w, k) => bd.appendChild(noteEl(w, S[k])));
+      if (!notes.length && first && loaded) { const em = document.createElement('div'); em.className = 'wempty'; em.textContent = online ? 'كوني أول من يكتب على اللوحة 💛' : ''; bd.appendChild(em); }
+      if (last && notes.length > 0){
+        const b = document.createElement('div'); b.className = 'wall-btn'; b.textContent = `كل التهاني (${notes.length}) ←`;
+        b.style.left = '2%'; b.style.bottom = '1%'; b.style.zIndex = 40; tapSpot(b, () => openWall()); bd.appendChild(b);
+      }
+    });
+  }
+  async function load(){
+    loaded = true;
+    try{ notes = await rpc('adwaa_wishes_list', {p_issue: CFG.id, p_limit: 400}); } catch(e){ notes = []; }
+    paint();
+  }
+  // refresh while the board is on screen
+  setInterval(() => { if (online && document.visibilityState === 'visible' && Object.keys(B.pages).some(n => visible().includes(+n))) load(); }, 40000);
+
+  /* one note, large */
+  const nm = $('#wNote');
+  function openNote(w){
+    const r = rnd(w.id); $('#wBig').style.setProperty('--c', COLORS[w.color % COLORS.length]); $('#wBig').style.setProperty('--r', ((r() - .5) * 6).toFixed(1) + 'deg');
+    $('#wBigM').textContent = w.message; $('#wBigW').textContent = '— ' + w.name;
+    try{ $('#wBigA').textContent = new Date(w.at).toLocaleDateString('ar-BH', {day: 'numeric', month: 'long'}); }catch(e){ $('#wBigA').textContent = ''; }
+    nm.hidden = false;
+  }
+  nm.addEventListener('click', () => { nm.hidden = true; });
+
+  /* the writing pad */
+  const fm = $('#wForm'); let color = Math.floor(Math.random() * 6);
+  $('#wSw').innerHTML = COLORS.map((c, k) => `<button type="button" style="--c:${c}" data-k="${k}" aria-label="لون ${k + 1}" aria-pressed="${k === color}"></button>`).join('');
+  const setColor = k => { color = k; $('#wPad').style.setProperty('--c', COLORS[k]); $('#wSw').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.k === k)); };
+  setColor(color);
+  $('#wSw').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setColor(+b.dataset.k); });
+  const valid = () => { $('#wCnt').textContent = `${$('#wMsg').value.length} / 180`; $('#wGo').disabled = $('#wMsg').value.trim().length < 3 || $('#wName').value.trim().length < 2; };
+  $('#wMsg').addEventListener('input', valid); $('#wName').addEventListener('input', valid);
+  try{ $('#wName').value = localStorage.getItem('adwaa-wish-name') || ''; }catch(e){}
+  function openForm(){
+    if (!online){ toast('اللوحة تحتاج اتصال بالإنترنت'); return; }
+    $('#wErr').textContent = ''; fm.hidden = false; valid(); setTimeout(() => $('#wMsg').focus({preventScroll: true}), 300);
+  }
+  $('#wFClose').onclick = () => { fm.hidden = true; };
+  fm.addEventListener('click', e => { if (e.target === fm) fm.hidden = true; });
+  $('#wF').addEventListener('submit', async e => {
+    e.preventDefault(); $('#wGo').disabled = true; $('#wErr').textContent = '';
+    const name = $('#wName').value.trim(), message = $('#wMsg').value.trim();
+    try{
+      const w = await rpc('adwaa_wish_add', {p_issue: CFG.id, p_visitor: Stats.visitor, p_name: name, p_message: message, p_color: color});
+      try{ localStorage.setItem('adwaa-wish-name', name); }catch(e){}
+      notes = [w, ...notes.filter(x => x.id !== w.id)]; fresh = w.id; $('#wMsg').value = '';
+      fm.hidden = true; $('#wWall').hidden || renderWall();
+      const first = +Object.keys(B.pages).sort((a, b) => a - b)[0];
+      if (!visible().includes(first)) goTo(first);
+      setTimeout(paint, 120); setTimeout(() => { fresh = null; }, 1500);
+      if (window.Stats) Stats.ev('game', {c: 'wish', p: first});
+    } catch(err){
+      $('#wErr').textContent = err.message === 'too_fast' ? 'تهانيكِ كثيرة! انتظري دقائق ثم أضيفي المزيد.' : err.message === 'too_many' ? 'وصلتِ للحد الأقصى من التهاني في هذا الإصدار.' : 'تعذّر الإرسال، حاولي مرة ثانية.';
+      valid();
+    }
+  });
+
+  /* the whole wall */
+  const wl = $('#wWall');
+  function renderWall(){ const g = $('#wGrid'); g.innerHTML = ''; notes.forEach(w => g.appendChild(noteEl(w))); }
+  function openWall(){ renderWall(); wl.hidden = false; wl.scrollTop = 0; }
+  $('#wWallClose').onclick = () => { wl.hidden = true; };
+  $('#wWallAdd').onclick = () => openForm();
+  document.addEventListener('keydown', e => {
+    if (!fm.hidden){ if (e.key === 'Escape') fm.hidden = true; e.stopImmediatePropagation(); return; }
+    if (!nm.hidden){ if (e.key === 'Escape') nm.hidden = true; e.stopImmediatePropagation(); return; }
+    if (!wl.hidden){ if (e.key === 'Escape') wl.hidden = true; e.stopImmediatePropagation(); }
+  }, true);
+  addEventListener('resize', () => setTimeout(paint, 300));
+  return {paint, open: openForm};
 })();
 
 /* ---------- boot ---------- */

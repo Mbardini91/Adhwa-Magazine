@@ -325,13 +325,25 @@ def main():
         im = Image.open(PUB / 'hi' / f"h{g['page']:02d}.webp"); x, y, w, h = g['photo']
         im.crop((round(x * im.width), round(y * im.height), round((x + w) * im.width), round((y + h) * im.height))).save(PUB / 'photos' / 'guess.webp', 'WEBP', quality=85)
         g = dict(g, img='photos/guess.webp')
+    # «بصمتها»-style honour cards: badges.json beside issue.json → a tap on a portrait opens her card
+    badges = []
+    bj = cfg_path.parent / 'badges.json'
+    if bj.exists():
+        for k, b in enumerate(json.loads(bj.read_text(encoding='utf-8'))):
+            pg = doc[b['page'] - 1]; x, y, w, h = b['photo']; R = pg.rect
+            clip = fitz.Rect(x * R.width, y * R.height, (x + w) * R.width, (y + h) * R.height)
+            pix = pg.get_pixmap(clip=clip, matrix=fitz.Matrix(5, 5), alpha=False)
+            Image.frombytes('RGB', (pix.width, pix.height), pix.samples).save(PUB / 'photos' / f'badge-{k:02d}.webp', 'WEBP', quality=86)
+            badges.append({'n': b['page'], 'box': b['box'], 'name': b['name'], 'title': b.get('title', ''),
+                           'text': b.get('achievement', ''), 'img': f'photos/badge-{k:02d}.webp'})
+        log(f'بطاقات الإنجاز: {len(badges)}')
     # past issues (tools/archive.py) — only those whose files are really in public/archive
     reg = ROOT / 'issue' / 'archive.json'
     archive = [a for a in (json.loads(reg.read_text(encoding='utf-8')) if reg.exists() else [])
                if a.get('id') != cfg['id'] and (ROOT / 'public' / a['path'] / 'index.html').exists()]
     if archive: log(f'الأعداد السابقة: {len(archive)}')
     issue = {'id': cfg['id'], 'series': series(cfg), 'number': cfg['number'], 'label': cfg['label'], 'topics': topics, 'narration': narration, 'sections': cfg.get('sections') or [],
-             'feedback_url': cfg.get('feedback_url') or '', 'guess': g or None, 'archive': [] if archived else archive,
+             'feedback_url': cfg.get('feedback_url') or '', 'badges': badges, 'board': cfg.get('board'), 'guess': g or None, 'archive': [] if archived else archive,
              'archived': archived, 'single': bool(cfg.get('single')), 'intro': cfg.get('intro') or '', 'intro_poster': cfg.get('intro_poster') or '', 'cover': f'pages/p01.webp'}
     data = {'w': W, 'h': H, 'pages': pages}
     tpl = (TOOLS / 'template.html').read_text(encoding='utf-8')

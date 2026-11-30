@@ -70,6 +70,18 @@
     "cover": "archive/2024-q1/pages/p01.webp"
   },
   {
+    "id": "adwaaha-2026",
+    "number": 2026,
+    "label": "أضواؤها · يوم المرأة البحرينية 2026",
+    "path": "archive/adwaaha-2026/",
+    "cover": "archive/adwaaha-2026/pages/p01.webp",
+    "series": "adwaaha",
+    "feature": {
+      "from": "2026-11-25",
+      "to": "2026-12-31"
+    }
+  },
+  {
     "id": "adwaaha-2025",
     "number": 2025,
     "label": "أضواؤها · يوم المرأة البحرينية 2025",
