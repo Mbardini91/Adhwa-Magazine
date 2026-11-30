@@ -321,6 +321,16 @@ def main():
     if archived: site += f"/archive/{cfg['id']}"
     # guess-the-colleague: the child's photo, cropped once from the page for the game card
     g = cfg.get('guess') or {}
+    if cfg.get('brand') and (cfg_path.parent / 'brand').is_dir():   # the edition's own typeface/colours
+        shutil.rmtree(PUB / 'brand', ignore_errors=True); shutil.copytree(cfg_path.parent / 'brand', PUB / 'brand')
+    reveal_pages = None
+    if cfg.get('reveal'):   # page elements dissolve in one after another (tools/reveal.py)
+        import reveal as _rv
+        if '--skip-images' in sys.argv and (PUB / 'reveal').exists() and (PUB / 'reveal' / 'map.json').exists():
+            reveal_pages = json.loads((PUB / 'reveal' / 'map.json').read_text())
+        else:
+            reveal_pages = _rv.build(pdf, PUB / 'reveal', 'reveal', HI_W, PAGE_W, log)
+            (PUB / 'reveal' / 'map.json').write_text(json.dumps(reveal_pages))
     if g.get('photo') and (PUB / 'hi' / f"h{g['page']:02d}.webp").exists():
         im = Image.open(PUB / 'hi' / f"h{g['page']:02d}.webp"); x, y, w, h = g['photo']
         im.crop((round(x * im.width), round(y * im.height), round((x + w) * im.width), round((y + h) * im.height))).save(PUB / 'photos' / 'guess.webp', 'WEBP', quality=85)
@@ -344,7 +354,7 @@ def main():
     if archive: log(f'الأعداد السابقة: {len(archive)}')
     issue = {'id': cfg['id'], 'series': series(cfg), 'number': cfg['number'], 'label': cfg['label'], 'topics': topics, 'narration': narration, 'sections': cfg.get('sections') or [],
              'feedback_url': cfg.get('feedback_url') or '', 'badges': badges, 'board': cfg.get('board'), 'guess': g or None, 'archive': [] if archived else archive,
-             'archived': archived, 'single': bool(cfg.get('single')), 'intro': cfg.get('intro') or '', 'intro_poster': cfg.get('intro_poster') or '', 'cover': f'pages/p01.webp'}
+             'reveal': reveal_pages, 'brand': cfg.get('brand'), 'archived': archived, 'single': bool(cfg.get('single')), 'intro': cfg.get('intro') or '', 'intro_poster': cfg.get('intro_poster') or '', 'cover': f'pages/p01.webp'}
     data = {'w': W, 'h': H, 'pages': pages}
     tpl = (TOOLS / 'template.html').read_text(encoding='utf-8')
     lib = (TOOLS / 'vendor' / 'page-flip.patched.js').read_text(encoding='utf-8')

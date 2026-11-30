@@ -92,5 +92,17 @@
       "t": "تمكينها"
     }
   ],
-  "publish": "2026-12-01T00:00:00+03:00"
+  "publish": "2026-12-01T00:00:00+03:00",
+  "reveal": true,
+  "brand": {
+    "font": {
+      "400": "brand/thm-regular.woff2",
+      "700": "brand/thm-bold.woff2",
+      "900": "brand/thm-black.woff2"
+    },
+    "ink": "#192949",
+    "gold": "#c69113",
+    "muted": "#706f71",
+    "line": "#cececf"
+  }
 }

@@ -92,6 +92,12 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke
 .page{background:#fff;overflow:hidden}
 .page .pi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
 .page .shade{position:absolute;inset:0;pointer-events:none}
+.page .rv{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.page .rv[hidden]{display:none}
+.rv img{position:absolute;display:block;-webkit-user-drag:none}
+.rv .rb{inset:0;width:100%;height:100%}
+.rv .re{opacity:0;filter:blur(6px);transform:scale(1.012);transition:opacity .8s cubic-bezier(.22,.61,.36,1),filter 1s cubic-bezier(.22,.61,.36,1),transform 1.1s cubic-bezier(.22,.61,.36,1)}
+.rv.play .re{opacity:1;filter:blur(0);transform:none}
 .page.--left .shade{background:linear-gradient(to left,rgba(0,0,0,.14),transparent 6%)}
 .page.--right .shade{background:linear-gradient(to right,rgba(0,0,0,.14),transparent 6%)}
 .lk{position:absolute;display:block;border-radius:3px;z-index:3;cursor:pointer;transition:background .2s,box-shadow .2s}
@@ -1103,6 +1109,77 @@ document.addEventListener('click', e => {
 }, true);
 
 let pf = null, mode = null, pageEls = [], lastLayout = '';
+/* page-open reveal (issue.json "reveal": true): each page's elements dissolve in one after another.
+   Layers come from tools/reveal.py — background + one transparent cut-out per element; the last
+   frame is the page image itself, so the overlay simply steps aside when it is done. */
+/* an edition's own identity (issue.json "brand": font files + ink/gold/muted) skins the reader's UI */
+if (CFG.brand) (() => {
+  const b = CFG.brand, F = b.font || {}, ink = b.ink || '#192949', gold = b.gold || '#c69113', mute = b.muted || '#706f71';
+  const css = Object.entries(F).map(([w, u]) => `@font-face{font-family:'Brand';font-weight:${w};font-display:swap;src:url(${u}) format('woff2')}`).join('') + `
+  body.brand{--b-ink:${ink};--b-gold:${gold};--b-mute:${mute}}
+  body.brand .bcard,body.brand .wn .m,body.brand .wadd b,body.brand .wempty,body.brand .wbig .m,body.brand .wpad textarea,body.brand .wpad input,body.brand .wtop b,body.brand .wform,body.brand #wForm,body.brand .wbig{font-family:'Brand','IBM Plex Sans Arabic',serif}
+  body.brand .bc{background:rgba(10,18,38,.66)}
+  body.brand .bcard{color:${ink}}
+  body.brand .bcard::before{background:linear-gradient(140deg,#f0d48d,${gold} 45%,#f5e0a8 70%,#a87a12)}
+  body.brand .bhero{background:radial-gradient(120% 95% at 50% 100%,#2c4373,${ink} 72%)}
+  body.brand .bhero::before{opacity:.08}
+  body.brand .bhero img{box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+  body.brand .bbody .kick{color:${gold};font-weight:700;letter-spacing:0}
+  body.brand .bbody h3{font-weight:900;font-size:26px;color:${ink}}
+  body.brand .bchip{font-weight:700;color:#fff;background:linear-gradient(180deg,#d6a52c,${gold})}
+  body.brand .btext{color:${mute};font-size:16px}
+  body.brand .bnav button{background:#eef0f5;color:${ink}}
+  body.brand .wtop{background:linear-gradient(rgba(25,41,73,.94),rgba(25,41,73,0))}
+  body.brand .wtop .pill{background:${gold};color:#fff}
+  body.brand .wadd b{color:${gold};font-weight:900}`;
+  const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
+  document.body.classList.add('brand');
+})();
+
+const Reveal = (() => {
+  const M = CFG.reveal;
+  if (!M || matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+  const st = {}; let vis = [], openedAt = 0;
+  const nodes = n => document.querySelectorAll(`.rv[data-n="${n}"]`);
+  function el(n){ if (!M[n]) return ''; const d = document.createElement('div'); d.className = 'rv'; d.hidden = true; d.dataset.n = n; return d; }
+  function fill(d, n){
+    if (d.childElementCount) return;
+    const p = M[n];
+    d.innerHTML = `<img class="rb" src="${p.bg}" alt="" decoding="async">` + p.els.map(e =>
+      `<img class="re" src="${e[4]}" alt="" decoding="async" style="left:${e[0]*100}%;top:${e[1]*100}%;width:${e[2]*100}%;height:${e[3]*100}%">`).join('');
+  }
+  function arm(n){ nodes(n).forEach(d => { clearTimeout(d._t); fill(d, n); d.classList.remove('play'); d.hidden = false; }); }
+  function play(n, lag = 0){
+    nodes(n).forEach(d => {
+      if (d.hidden || d.classList.contains('play')) return;          // not armed: the full page is already showing
+      const es = [...d.querySelectorAll('.re')], k = es.length, gap = Math.min(130, 1300 / Math.max(1, k));
+      es.forEach((e, i) => e.style.transitionDelay = (160 + lag + i * gap) + 'ms');
+      void d.offsetWidth; d.classList.add('play');
+      d._t = setTimeout(() => { d.hidden = true; d.classList.remove('play'); }, 160 + lag + k * gap + 1200);
+    });
+  }
+  function ready(n){
+    st[n].ready = true;
+    if (!vis.includes(n)) arm(n);
+    else if (performance.now() - openedAt < 900){ arm(n); requestAnimationFrame(() => play(n)); }
+  }
+  function load(n){
+    if (!M[n] || st[n]) return;
+    st[n] = {ready: false};
+    const urls = [M[n].bg, ...M[n].els.map(e => e[4])]; let left = urls.length;
+    urls.forEach(u => { const i = new Image(); i.onload = i.onerror = () => { if (--left === 0) ready(n); }; i.src = u; });
+  }
+  return {
+    el,
+    near(v, r){ for (let n = Math.max(1, v[0] - r); n <= Math.min(N, v[v.length - 1] + r); n++) load(n); },
+    onFlip(v){
+      vis = v; openedAt = performance.now();
+      v.forEach((n, i) => play(n, i * 450));   // spread: the right-hand (first) page leads, the left follows
+      for (const n in st) if (st[n].ready && !v.includes(+n)) arm(+n);
+    }
+  };
+})();
+
 function buildBook(){
   const book = $('#book'); book.innerHTML = '';
   pageEls = [];
@@ -1115,7 +1192,7 @@ function buildBook(){
     img.dataset.src = IMG(n);
     const hl = document.createElement('div'); hl.className = 'hl';
     const sh = document.createElement('div'); sh.className = 'shade';
-    d.append(img, sh, hl, photoEls(n), linkEls(d, n), guessEl(n), badgeEls(n), boardEl(n));
+    d.append(img, Reveal ? Reveal.el(n) : '', sh, hl, photoEls(n), linkEls(d, n), guessEl(n), badgeEls(n), boardEl(n));
     book.appendChild(d); pageEls.push(d);
   }
   return pageEls;
@@ -1198,6 +1275,7 @@ function preload(wide){
     const img = pageEls[toIdx(n)]?.querySelector('img');
     if (img && !img.src) img.src = img.dataset.src;
   }
+  if (Reveal) Reveal.near(v, wide ? 3 : 2);
 }
 function onFlip(){
   const v = visible();
@@ -1213,6 +1291,7 @@ function onFlip(){
   document.querySelectorAll('.th.cur').forEach(t=>t.classList.remove('cur'));
   v.forEach(n => $('#th'+n)?.classList.add('cur'));
   try{ history.replaceState(null,'','#page-'+first); }catch(e){}
+  if (Reveal) Reveal.onFlip(v);
   if (window.renderTopics) renderTopics(v);
   if (window.TTS) TTS.onFlip(v);
   if (window.applySection) applySection(v);
