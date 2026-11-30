@@ -1122,25 +1122,34 @@ let pf = null, mode = null, pageEls = [], lastLayout = '';
 if (CFG.brand) (() => {
   const b = CFG.brand, F = b.font || {}, ink = b.ink || '#192949', gold = b.gold || '#c69113', mute = b.muted || '#706f71';
   const css = Object.entries(F).map(([w, u]) => `@font-face{font-family:'Brand';font-weight:${w};font-display:swap;src:url(${u}) format('woff2')}`).join('') + `
-  body.brand{--b-ink:${ink};--b-gold:${gold};--b-mute:${mute}}
-  body.brand .bcard,body.brand .wn .m,body.brand .wadd b,body.brand .wempty,body.brand .wbig .m,body.brand .wpad textarea,body.brand .wpad input,body.brand .wtop b,body.brand .wform,body.brand #wForm,body.brand .wbig{font-family:'Brand','IBM Plex Sans Arabic',serif}
-  body.brand .bc{background:rgba(10,18,38,.66)}
-  body.brand .bcard{color:${ink}}
-  body.brand .bcard::before{background:linear-gradient(140deg,#f0d48d,${gold} 45%,#f5e0a8 70%,#a87a12)}
-  body.brand .bhero{background:radial-gradient(120% 95% at 50% 100%,#2c4373,${ink} 72%)}
-  body.brand .bhero::before{opacity:.08}
-  body.brand .bhero img{box-shadow:0 -10px 40px rgba(0,0,0,.35)}
-  body.brand .bbody .kick{color:${gold};font-weight:700;letter-spacing:0}
-  body.brand .bbody h3{font-weight:900;font-size:26px;color:${ink}}
-  body.brand .bchip{font-weight:700;color:#fff;background:linear-gradient(180deg,#d6a52c,${gold})}
-  body.brand .btext{color:${mute};font-size:16px}
-  body.brand .brole{color:${mute}}
-  body.brand .bnav button{background:#eef0f5;color:${ink}}
-  body.brand .wtop{background:linear-gradient(rgba(25,41,73,.94),rgba(25,41,73,0))}
-  body.brand .wtop .pill{background:${gold};color:#fff}
-  body.brand .wadd b{color:${gold};font-weight:900}`;
+  body.edb{--b-ink:${ink};--b-gold:${gold};--b-mute:${mute}}
+  body.edb .bcard,body.edb .wn .m,body.edb .wadd b,body.edb .wempty,body.edb .wbig .m,body.edb .wpad textarea,body.edb .wpad input,body.edb .wtop b,body.edb .wform,body.edb #wForm,body.edb .wbig{font-family:'Brand','IBM Plex Sans Arabic',serif}
+  body.edb .bc{background:rgba(10,18,38,.66)}
+  body.edb .bcard{color:${ink}}
+  body.edb .bcard::before{background:linear-gradient(140deg,#f0d48d,${gold} 45%,#f5e0a8 70%,#a87a12)}
+  body.edb .bhero{background:radial-gradient(120% 95% at 50% 100%,#2c4373,${ink} 72%)}
+  body.edb .bhero::before{opacity:.08}
+  body.edb .bhero img{box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+  body.edb .bbody .kick{color:${gold};font-weight:700;letter-spacing:0}
+  body.edb .bbody h3{font-weight:900;font-size:26px;color:${ink}}
+  body.edb .bchip{font-weight:700;color:#fff;background:linear-gradient(180deg,#d6a52c,${gold})}
+  body.edb .btext{color:${mute};font-size:16px}
+  body.edb .brole{color:${mute}}
+  body.edb .bnav button{background:#eef0f5;color:${ink}}
+  body.edb .wtop{background:linear-gradient(rgba(25,41,73,.94),rgba(25,41,73,0))}
+  body.edb .wtop .pill{background:${gold};color:#fff}
+  body.edb .wadd b{color:${gold};font-weight:900}
+  body.edb{background:radial-gradient(1100px 700px at 50% 38%,rgba(198,145,19,.13),transparent 62%),radial-gradient(900px 520px at 50% 115%,rgba(198,145,19,.10),transparent 60%),linear-gradient(180deg,#1d2f54 0%,${ink} 55%,#111d36 100%)}`
+  + (b.pattern ? `
+  body.edb::before{opacity:1;background:none}
+  body.edb::after{content:"";position:fixed;left:0;right:0;bottom:0;height:min(30vh,300px);z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(233,196,106,0) 0%,rgba(233,196,106,.55) 55%,rgba(233,196,106,.75) 100%);
+    -webkit-mask:url(${b.pattern}) left bottom/auto 100% repeat-x;mask:url(${b.pattern}) left bottom/auto 100% repeat-x;opacity:.32}
+  body.edb .bgtop{position:fixed;left:0;right:0;top:0;height:min(22vh,220px);z-index:-1;pointer-events:none;transform:scaleY(-1);
+    background:rgba(233,196,106,.6);-webkit-mask:url(${b.pattern}) right bottom/auto 100% repeat-x;mask:url(${b.pattern}) right bottom/auto 100% repeat-x;opacity:.10}` : '');
   const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
-  document.body.classList.add('brand');
+  document.body.classList.add('edb');
+  if (b.pattern){ const g = document.createElement('div'); g.className = 'bgtop'; document.body.prepend(g); }
 })();
 
 const Reveal = (() => {
@@ -1257,14 +1266,15 @@ const Motion = (() => {
       }
     });
   }
-  function arm(n){ nodes(n).forEach(d => { cancelAnimationFrame(d._raf); fill(d, n); draw(d, n, -1); d.hidden = false; d._done = false; }); }
+  // once a page's numbers have played they stay put: coming back shows the finished frame
+  function arm(n){ nodes(n).forEach(d => { cancelAnimationFrame(d._raf); d._raf = 0; fill(d, n); const f = st[n] && st[n].done; draw(d, n, f ? Infinity : -1); d.hidden = false; d._done = !!f; }); }
   function play(n){
     nodes(n).forEach(d => {
       if (d.hidden || d._raf || d._done) return;
       const t0 = performance.now() + 120;
       const step = now => {
         const ms = now - t0; draw(d, n, Math.max(0, ms));
-        if (ms < 3600) d._raf = requestAnimationFrame(step); else { draw(d, n, Infinity); d._raf = 0; d._done = true; }
+        if (ms < 3600) d._raf = requestAnimationFrame(step); else { draw(d, n, Infinity); d._raf = 0; d._done = true; st[n].done = true; }
       };
       d._raf = requestAnimationFrame(step);
     });
@@ -1287,7 +1297,7 @@ const Motion = (() => {
     near(v, r){ for (let n = Math.max(1, v[0] - r); n <= Math.min(N, v[v.length - 1] + r); n++) load(n); },
     onFlip(v){
       vis = v; openedAt = performance.now();
-      v.forEach(play);
+      v.forEach(n => { if (st[n] && st[n].done) arm(n); else play(n); });
       for (const n in st) if (st[n].ready && !v.includes(+n)) arm(+n);
     }
   };

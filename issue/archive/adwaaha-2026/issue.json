@@ -106,7 +106,8 @@
     "ink": "#192949",
     "gold": "#c69113",
     "muted": "#706f71",
-    "line": "#cececf"
+    "line": "#cececf",
+    "pattern": "brand/pattern.svg"
   },
   "stats": {
     "page": 8,
