@@ -324,12 +324,17 @@ def main():
     if cfg.get('brand') and (cfg_path.parent / 'brand').is_dir():   # the edition's own typeface/colours
         shutil.rmtree(PUB / 'brand', ignore_errors=True); shutil.copytree(cfg_path.parent / 'brand', PUB / 'brand')
     reveal_pages = None
+    motion = None
+    if cfg.get('stats'):   # numbers that count up / roll, rings that draw (tools/stats_motion.py)
+        import stats_motion as _sm
+        motion = [_sm.build(pdf, cfg['stats'], PUB / 'motion', 'motion', HI_W, PAGE_W, log)]
     if cfg.get('reveal'):   # page elements dissolve in one after another (tools/reveal.py)
         import reveal as _rv
         if '--skip-images' in sys.argv and (PUB / 'reveal').exists() and (PUB / 'reveal' / 'map.json').exists():
             reveal_pages = json.loads((PUB / 'reveal' / 'map.json').read_text())
         else:
-            reveal_pages = _rv.build(pdf, PUB / 'reveal', 'reveal', HI_W, PAGE_W, log)
+            rv = cfg['reveal']
+            reveal_pages = _rv.build(pdf, PUB / 'reveal', 'reveal', HI_W, PAGE_W, log, only=set(rv) if isinstance(rv, list) else None)
             (PUB / 'reveal' / 'map.json').write_text(json.dumps(reveal_pages))
     if g.get('photo') and (PUB / 'hi' / f"h{g['page']:02d}.webp").exists():
         im = Image.open(PUB / 'hi' / f"h{g['page']:02d}.webp"); x, y, w, h = g['photo']
@@ -345,7 +350,7 @@ def main():
             pix = pg.get_pixmap(clip=clip, matrix=fitz.Matrix(5, 5), alpha=False)
             Image.frombytes('RGB', (pix.width, pix.height), pix.samples).save(PUB / 'photos' / f'badge-{k:02d}.webp', 'WEBP', quality=86)
             badges.append({'n': b['page'], 'box': b['box'], 'name': b['name'], 'title': b.get('title', ''),
-                           'text': b.get('achievement', ''), 'img': f'photos/badge-{k:02d}.webp'})
+                           'text': b.get('achievement', ''), 'role': b.get('role', ''), 'img': f'photos/badge-{k:02d}.webp'})
         log(f'بطاقات الإنجاز: {len(badges)}')
     # past issues (tools/archive.py) — only those whose files are really in public/archive
     reg = ROOT / 'issue' / 'archive.json'
@@ -354,7 +359,7 @@ def main():
     if archive: log(f'الأعداد السابقة: {len(archive)}')
     issue = {'id': cfg['id'], 'series': series(cfg), 'number': cfg['number'], 'label': cfg['label'], 'topics': topics, 'narration': narration, 'sections': cfg.get('sections') or [],
              'feedback_url': cfg.get('feedback_url') or '', 'badges': badges, 'board': cfg.get('board'), 'guess': g or None, 'archive': [] if archived else archive,
-             'reveal': reveal_pages, 'brand': cfg.get('brand'), 'archived': archived, 'single': bool(cfg.get('single')), 'intro': cfg.get('intro') or '', 'intro_poster': cfg.get('intro_poster') or '', 'cover': f'pages/p01.webp'}
+             'reveal': reveal_pages, 'motion': motion, 'brand': cfg.get('brand'), 'archived': archived, 'single': bool(cfg.get('single')), 'intro': cfg.get('intro') or '', 'intro_poster': cfg.get('intro_poster') or '', 'cover': f'pages/p01.webp'}
     data = {'w': W, 'h': H, 'pages': pages}
     tpl = (TOOLS / 'template.html').read_text(encoding='utf-8')
     lib = (TOOLS / 'vendor' / 'page-flip.patched.js').read_text(encoding='utf-8')

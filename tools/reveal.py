@@ -82,7 +82,7 @@ def page_groups(page):
     return out
 
 
-def build(doc_path, out_dir, rel, hi_w, page_w, log=print):
+def build(doc_path, out_dir, rel, hi_w, page_w, log=print, only=None):
     out_dir.mkdir(parents=True, exist_ok=True)
     for f in out_dir.glob('*.webp'): f.unlink()
     doc = fitz.open(doc_path)
@@ -90,6 +90,7 @@ def build(doc_path, out_dir, rel, hi_w, page_w, log=print):
     total = 0
     for pi in range(len(doc)):
         n = pi + 1; page = doc[pi]
+        if only and n not in only: continue
         z = hi_w / page.rect.width
         size = None
         def small(im):
