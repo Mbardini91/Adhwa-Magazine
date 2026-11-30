@@ -362,6 +362,7 @@ def main():
         entry = {'id': cfg['id'], 'number': cfg['number'], 'label': cfg['label'], 'path': f"archive/{cfg['id']}/", 'cover': f"archive/{cfg['id']}/pages/p01.webp"}
         if series(cfg) != 'adwaa': entry['series'] = series(cfg)
         if cfg.get('feature'): entry['feature'] = cfg['feature']
+        if cfg.get('publish'): entry['publish'] = cfg['publish']   # hidden from the shelf until then (middleware.js locks the files)
         reg.append(entry)
         reg.sort(key=reg_order)
         reg_path = ROOT / 'issue' / 'archive.json'

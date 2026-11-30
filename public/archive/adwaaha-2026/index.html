@@ -2317,6 +2317,9 @@ window.Rate = (() => {
   };
 })();
 
+// "publish": an edition stays off the shelves until its launch time — except for invited preview readers (cookie set by middleware.js)
+if (CFG.archive) { const pv = /(?:^|; )adwaa_pvf=1/.test(document.cookie);
+  CFG.archive = CFG.archive.filter(a => !a.publish || pv || Date.now() >= Date.parse(a.publish)); }
 /* ---------- past issues ---------- */
 (() => {
   const A = CFG.archive || []; if (!A.length) return;

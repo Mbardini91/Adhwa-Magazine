@@ -8,7 +8,7 @@
   "download_name": "Adwaaha-2026.pdf",
   "site_url": "https://lmra-adhwa-magazine.vercel.app",
   "feature": {
-    "from": "2026-11-25",
+    "from": "2026-12-01",
     "to": "2026-12-31"
   },
   "board": {
@@ -91,5 +91,6 @@
       "e": 21,
       "t": "تمكينها"
     }
-  ]
+  ],
+  "publish": "2026-12-01T00:00:00+03:00"
 }

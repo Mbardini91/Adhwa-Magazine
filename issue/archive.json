@@ -77,9 +77,10 @@
     "cover": "archive/adwaaha-2026/pages/p01.webp",
     "series": "adwaaha",
     "feature": {
-      "from": "2026-11-25",
+      "from": "2026-12-01",
       "to": "2026-12-31"
-    }
+    },
+    "publish": "2026-12-01T00:00:00+03:00"
   },
   {
     "id": "adwaaha-2025",
