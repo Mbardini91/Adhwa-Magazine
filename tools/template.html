@@ -1210,7 +1210,7 @@ const Motion = (() => {
   const FONT = "font-family:'Brand','IBM Plex Sans Arabic',serif;font-weight:900";
   function el(n){ if (!M[n]) return ''; const d = document.createElement('div'); d.className = 'sm'; d.hidden = true; d.dataset.n = n; return d; }
   function svg(m, uid){
-    let defs = `<filter id="mb${uid}" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="0 0"/></filter>`, body = '';
+    let defs = `<filter id="mb${uid}" x="-10%" y="-30%" width="120%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0 0"/></filter>`, body = '';
     m.rings.forEach((r, i) => {
       const C = 2 * Math.PI * r.r;
       body += `<circle cx="${r.cx}" cy="${r.cy}" r="${r.r}" fill="none" stroke="${r.track}" stroke-width="${r.w}"/>` +
@@ -1231,7 +1231,7 @@ const Motion = (() => {
         });
       }
     });
-    return `<svg viewBox="0 0 ${m.w} ${m.h}" preserveAspectRatio="none" aria-hidden="true"><defs>${defs}</defs>${body}</svg>`;
+    return `<svg viewBox="0 0 ${m.w} ${m.h}" preserveAspectRatio="none" aria-hidden="true" style="stroke:none"><defs>${defs}</defs>${body}</svg>`;
   }
   let uidc = 0;
   function fill(d, n){
@@ -1263,6 +1263,7 @@ const Motion = (() => {
         const strips = [...d.querySelectorAll(`.strip[data-num="${i}"]`)];
         const speed = strips.length && ms >= 0 ? Math.max(...strips.map(s => s._v < 1 && s._v > 0 ? 1 - s._v : 0)) : 0;
         const fb = d.querySelector('filter feGaussianBlur'); if (fb) fb.setAttribute('stdDeviation', `0 ${(speed * 14).toFixed(1)}`);
+        strips.forEach(s => { const moving = ms >= 0 && ms !== Infinity && s._v > 0 && s._v < 1; if (moving) s.setAttribute('filter', `url(#${fb ? fb.parentNode.id : ''})`); else s.removeAttribute('filter'); });   // no filter at rest → crisp, true-colour edges
       }
     });
   }

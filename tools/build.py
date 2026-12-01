@@ -218,6 +218,9 @@ def main():
             if (root / f).exists(): shutil.copy2(root / f, PUB / f)
         if '--no-audio' not in sys.argv: sys.argv.append('--no-audio')
         global HI_W; HI_W = 1700          # lighter archive: zoom stays sharp, ~40% smaller
+    if cfg.get('render'):                 # an edition can ask for sharper pages (e.g. photo-heavy specials)
+        global PAGE_W
+        PAGE_W = cfg['render'].get('page_w', PAGE_W); HI_W = cfg['render'].get('hi_w', HI_W)
     print(f'\nأضواء — بناء {cfg["title"]}')
     doc = fitz.open(pdf)
     N = len(doc)
@@ -253,7 +256,7 @@ def main():
             pix = p.get_pixmap(matrix=fitz.Matrix(HI_W / p.rect.width, HI_W / p.rect.width), alpha=False)
             im = Image.frombytes('RGB', (pix.width, pix.height), pix.samples)
             n = f'{i + 1:02d}'
-            im.save(PUB / 'hi' / f'h{n}.webp', 'WEBP', quality=72 if archived else 80, method=4)
+            im.save(PUB / 'hi' / f'h{n}.webp', 'WEBP', quality=(cfg.get('render') or {}).get('hi_q', 72 if archived else 80), method=4)
             im.resize((PAGE_W, round(PAGE_W * im.height / im.width)), Image.LANCZOS).save(PUB / 'pages' / f'p{n}.webp', 'WEBP', quality=80, method=6)
             im.resize((THUMB_W, round(THUMB_W * im.height / im.width)), Image.LANCZOS).save(PUB / 'thumbs' / f't{n}.webp', 'WEBP', quality=75)
             print(f'\r  صفحة {i + 1}/{N}', end='', flush=True)
@@ -308,7 +311,8 @@ def main():
       log('ضغط ملف التحميل…')
       small = fitz.open(pdf)
       try:
-          small.rewrite_images(dpi_threshold=130 if archived else 170, dpi_target=110 if archived else 150, quality=66 if archived else 78)
+          dq = (cfg.get('render') or {}).get('download')   # [dpi_threshold, dpi_target, quality]
+          small.rewrite_images(dpi_threshold=dq[0] if dq else 130 if archived else 170, dpi_target=dq[1] if dq else 110 if archived else 150, quality=dq[2] if dq else 66 if archived else 78)
           small.subset_fonts()
       except Exception as e:
           log(f'(تخطّي الضغط: {e})')
