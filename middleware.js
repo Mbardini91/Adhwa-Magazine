@@ -4,7 +4,7 @@
 // Only the SHA-256 of the key lives here (the repo is public). After OPEN this file does nothing.
 export const config = { matcher: ['/archive/adwaaha-2026/:path*', '/adwaaha/2026', '/adwaaha/2026/'] };
 
-const OPEN = Date.parse('2026-12-01T00:00:00+03:00');   // 1 Dec 2026, 00:00 Bahrain
+const OPEN = Date.parse('2099-01-01T00:00:00+03:00');   // private until further notice — set the real launch time here to open it
 const KEY_SHA256 = '6d00d3e825c4453be226f0bb2d6a4f9afc3dff7eaed9845f7c2b6ea4df02c60c';
 const COOKIE = 'adwaa_pv';
 
@@ -42,4 +42,4 @@ html,body{margin:0;height:100%}body{display:grid;place-items:center;background:r
 main{padding:32px}.k{letter-spacing:.3em;font-size:12px;color:#d9b45a;opacity:.85}h1{font-family:Ruqaa,serif;font-weight:700;font-size:clamp(44px,11vw,92px);margin:.15em 0;color:#e9c46a;text-shadow:0 0 40px rgba(233,196,106,.35)}
 p{margin:.4em 0;font-size:18px;opacity:.9}.d{display:inline-block;margin-top:18px;padding:10px 22px;border:1px solid rgba(233,196,106,.5);border-radius:999px;color:#e9c46a;font-size:16px}
 a{display:block;margin-top:28px;color:#f4ead2;opacity:.65;font-size:14px;text-decoration:none}a:hover{opacity:1}</style></head>
-<body><main><div class="k">إصدار خاص · يوم المرأة البحرينية</div><h1>أضواؤها ٢٠٢٦</h1><p>العدد يُطلق قريباً</p><span class="d">١ ديسمبر ٢٠٢٦</span><a href="/?shelf=adwaaha">← مكتبة أضواء</a></main></body></html>`;
+<body><main><div class="k">إصدار خاص · يوم المرأة البحرينية</div><h1>أضواؤها ٢٠٢٦</h1><p>العدد يُطلق قريباً</p><span class="d">ترقّبوه قريباً</span><a href="/?shelf=adwaaha">← مكتبة أضواء</a></main></body></html>`;
