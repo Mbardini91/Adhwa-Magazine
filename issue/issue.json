@@ -151,5 +151,11 @@
   },
   "archive": [],
   "intro": "assets/intro.mp4",
-  "intro_poster": "assets/intro-poster.jpg"
+  "intro_poster": "assets/intro-poster.jpg",
+  "intro_next": {
+    "src": "assets/intro-adwaaha-2026.mp4",
+    "poster": "assets/intro-adwaaha-2026.jpg",
+    "tag": "adwaaha-2026",
+    "from": "2099-01-01T00:00:00+03:00"
+  }
 }

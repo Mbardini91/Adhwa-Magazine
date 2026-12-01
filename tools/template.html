@@ -2645,7 +2645,12 @@ window.Library = (() => {
    ========================================================= */
 window.Intro = (() => {
   if (CFG.archived || !CFG.intro) return null;
-  const L = $('#intro'), v = $('#iVid'), key = 'adwaa-intro-' + CFG.id;
+  // a newer film can take over from a set time (e.g. an edition's launch); ?promo=1 previews it early
+  const nx = CFG.intro_next;
+  if (nx && nx.src && (Date.now() >= Date.parse(nx.from || 0) || /[?&]promo=1/.test(location.search))){
+    CFG.intro = nx.src; CFG.intro_poster = nx.poster || ''; CFG.intro_tag = nx.tag || nx.src;
+  }
+  const L = $('#intro'), v = $('#iVid'), key = 'adwaa-intro-' + CFG.id + (CFG.intro_tag ? '-' + CFG.intro_tag : '');
   let after = null, open = false;
   v.poster = CFG.intro_poster || ''; if (CFG.intro_poster) $('#iBg').style.backgroundImage = `url(${CFG.intro_poster})`;
   const close = how => {
@@ -2672,7 +2677,7 @@ window.Intro = (() => {
     v.play().catch(() => { v.controls = false; });
   }
   let seen = false; try{ seen = !!localStorage.getItem(key); }catch(e){}
-  if (/[?&]intro=1/.test(location.search)) seen = false;
+  if (/[?&](intro|promo)=1/.test(location.search)) seen = false;
   $('#libReplay').hidden = false; $('#libReplay').onclick = () => play();
   return {play, get seen(){ return seen; }};
 })();
