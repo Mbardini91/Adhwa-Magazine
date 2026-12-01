@@ -2644,13 +2644,13 @@ window.Library = (() => {
    INTRO FILM — first visit only; then the library
    ========================================================= */
 window.Intro = (() => {
-  if (CFG.archived || !CFG.intro) return null;
+  if (!CFG.intro || (CFG.archived && !CFG.intro_key)) return null;   // archived editions only with their own promo
   // a newer film can take over from a set time (e.g. an edition's launch); ?promo=1 previews it early
   const nx = CFG.intro_next;
   if (nx && nx.src && (Date.now() >= Date.parse(nx.from || 0) || /[?&]promo=1/.test(location.search))){
-    CFG.intro = nx.src; CFG.intro_poster = nx.poster || ''; CFG.intro_tag = nx.tag || nx.src;
+    CFG.intro = nx.src; CFG.intro_poster = nx.poster || ''; CFG.intro_tag = nx.tag || nx.src; if (nx.key) CFG.intro_key = nx.key;
   }
-  const L = $('#intro'), v = $('#iVid'), key = 'adwaa-intro-' + CFG.id + (CFG.intro_tag ? '-' + CFG.intro_tag : '');
+  const L = $('#intro'), v = $('#iVid'), key = CFG.intro_key || 'adwaa-intro-' + CFG.id + (CFG.intro_tag ? '-' + CFG.intro_tag : '');
   let after = null, open = false;
   v.poster = CFG.intro_poster || ''; if (CFG.intro_poster) $('#iBg').style.backgroundImage = `url(${CFG.intro_poster})`;
   const close = how => {

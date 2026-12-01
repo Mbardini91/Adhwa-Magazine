@@ -363,7 +363,7 @@ def main():
     if archive: log(f'الأعداد السابقة: {len(archive)}')
     issue = {'id': cfg['id'], 'series': series(cfg), 'number': cfg['number'], 'label': cfg['label'], 'topics': topics, 'narration': narration, 'sections': cfg.get('sections') or [],
              'feedback_url': cfg.get('feedback_url') or '', 'badges': badges, 'board': cfg.get('board'), 'guess': g or None, 'archive': [] if archived else archive,
-             'reveal': reveal_pages, 'motion': motion, 'brand': cfg.get('brand'), 'archived': archived, 'single': bool(cfg.get('single')), 'intro': cfg.get('intro') or '', 'intro_poster': cfg.get('intro_poster') or '', 'intro_next': cfg.get('intro_next'), 'cover': f'pages/p01.webp'}
+             'reveal': reveal_pages, 'motion': motion, 'brand': cfg.get('brand'), 'archived': archived, 'single': bool(cfg.get('single')), 'intro': cfg.get('intro') or '', 'intro_poster': cfg.get('intro_poster') or '', 'intro_next': cfg.get('intro_next'), 'intro_key': cfg.get('intro_key'), 'cover': f'pages/p01.webp'}
     data = {'w': W, 'h': H, 'pages': pages}
     tpl = (TOOLS / 'template.html').read_text(encoding='utf-8')
     lib = (TOOLS / 'vendor' / 'page-flip.patched.js').read_text(encoding='utf-8')

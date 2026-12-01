@@ -266,5 +266,8 @@
       200,
       85
     ]
-  }
+  },
+  "intro": "/assets/intro-adwaaha-2026.mp4",
+  "intro_poster": "/assets/intro-adwaaha-2026.jpg",
+  "intro_key": "adwaa-promo-adwaaha-2026"
 }
