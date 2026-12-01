@@ -4,7 +4,7 @@
 // Only the SHA-256 of the key lives here (the repo is public). After OPEN this file does nothing.
 export const config = { matcher: ['/archive/adwaaha-2026/:path*', '/adwaaha/2026', '/adwaaha/2026/'] };
 
-const OPEN = Date.parse('2099-01-01T00:00:00+03:00');   // private until further notice — set the real launch time here to open it
+const OPEN = Date.parse('2026-12-01T09:00:00+03:00');   // launched 1 Dec 2026 — public since then (this file now does nothing)
 const KEY_SHA256 = '6d00d3e825c4453be226f0bb2d6a4f9afc3dff7eaed9845f7c2b6ea4df02c60c';
 const COOKIE = 'adwaa_pv';
 
